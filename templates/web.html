@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SecReport AI</title>
+<link rel="stylesheet" href="/static/ui.css"><script src="/static/ui.js" defer></script>
+</head>
+<body>
+<header><nav class="row">
+<div class="brand" dir="ltr"><svg width="34" height="38" viewBox="0 0 34 38" fill="none" stroke="#63e4c6" stroke-width="2.6"><path d="M17 3 31 8v9q0 11-14 18Q3 28 3 17V8Z"/><path d="m10 18 5 5 10-11"/></svg>SecReport <span>AI · V2</span></div>
+<div class="row"><span id="connection"></span><button id="lang">English</button></div>
+</nav></header>
+<main>
+<div class="row top"><div><h1 data-en="Report review">مراجعة تقرير الفحص</h1><p data-en="Import an existing JSON report. This app never contacts the target.">استورد تقرير JSON جاهزًا. التطبيق لا يتصل بالموقع المذكور في التقرير.</p></div>
+<div class="row actions"><button id="sample" data-en="Sample report">تقرير تجريبي</button><button id="upload" data-en="Import JSON ↑">استيراد JSON ↑</button><input type="file" accept=".json" hidden id="file"></div></div>
+<details class="entry"><summary data-en="Paste JSON or edit the input">لصق JSON أو تعديل المدخلات</summary>
+<textarea id="input" dir="ltr" aria-label="JSON" spellcheck="false"></textarea>
+<button id="parse" data-en="Review locally">مراجعة محلية</button></details>
+<div id="notice" role="status" hidden></div>
+<div id="result" hidden>
+<div class="row meta"><strong id="source"></strong><div class="row actions"><button id="export" data-en="Export JSON">تصدير JSON</button><button id="print" data-en="Print / PDF">طباعة / PDF</button></div></div>
+<section id="stats"></section><p id="overview" role="status"></p>
+<div class="layout">
+<section class="card findings">
+<div class="row"><h2 data-en="Grouped findings">الملاحظات المجمّعة</h2><select aria-label="Severity" id="filter"></select></div>
+<p class="sub" data-en="One deduction per group, using the highest reported severity.">خصم واحد لكل مجموعة حسب أعلى درجة خطورة أبلغت بها الأداة.</p>
+<div id="groups"></div>
+</section>
+<aside>
+<section class="card ai">
+<h2><span class="spark">✦</span> <span data-en="Gemini analysis">تحليل Gemini</span></h2>
+<p id="status"></p>
+<label><input id="excerpts" type="checkbox"> <span data-en="Include redacted evidence excerpts">إرسال مقتطفات الأدلة بعد التنقيح</span></label>
+<p class="fine" data-en="Redaction may miss secrets. Review the payload before sending it to Google. API charges may apply.">قد يبقى نص حساس بعد التنقيح. راجع البيانات قبل إرسالها إلى Google. قد تطبق رسوم استخدام.</p>
+<button class="wide" id="inspect" data-en="Preview outgoing data">معاينة البيانات المرسلة</button>
+<details class="help"><summary data-en="Connect Gemini">طريقة تفعيل Gemini</summary>
+<p data-en="Copy .env.example to .env. Set GEMINI_API_KEY locally and restart. Never paste your key into a report.">انسخ ‎.env.example باسم ‎.env وضع المفتاح في GEMINI_API_KEY محليًا ثم أعد التشغيل. لا تضع مفتاحك داخل التقرير.</p></details>
+</section>
+<section class="card"><h2 data-en="Severity breakdown">توزيع المجموعات</h2><div id="severity"></div></section>
+</aside></div>
+<p class="foot" data-en="This score is a local heuristic. It cannot verify security or prove exploitation. Review model statements before acting.">الدرجة مؤشر محلي تقريبي. لا تثبت سلامة النظام أو وقوع استغلال. راجع أي تفسير آلي قبل الاعتماد عليه.</p>
+</div>
+</main>
+<dialog id="dialog">
+<div class="row"><h2 data-en="Data for Gemini">بيانات التقرير المرسلة إلى Gemini</h2><button id="close" aria-label="Close">×</button></div>
+<p data-en="The request also includes fixed defensive instructions and a JSON schema. Target, location and source ID fields are excluded. Check excerpts for sensitive text.">يضاف إلى هذه البيانات توجيه ثابت للمراجعة الدفاعية ومخطط JSON. تُستبعد حقول الهدف والمواقع والمعرّفات الأصلية. راجع المقتطفات فقد تحتوي على معلومات حساسة.</p>
+<pre id="payload" dir="ltr"></pre><p id="reason"></p>
+<button class="wide" id="send" data-en="Send this data to Gemini">إرسال هذه البيانات إلى Gemini</button>
+</dialog>
+</body></html>

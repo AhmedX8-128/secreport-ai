@@ -1,0 +1,31 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>SecReport AI · {{r.scan_id}}</title>
+<style>
+*{box-sizing:border-box}body{background:#f1f5f8;color:#173044;font:16px/1.75 system-ui,sans-serif;margin:0;overflow-wrap:anywhere}main{max-width:1040px;width:94%;margin:auto;padding-bottom:4rem}header{background:#102d40;color:white;padding:30px 5% 60px}header div{max-width:980px;margin:auto}header b{color:#75ead4}small{color:#60798a}h1,h2,p{margin:5px 0}h1{font-size:28px}h2{font-size:19px}section,article,aside{background:white;margin:14px 0;padding:20px;border:1px solid #d9e4eb;border-radius:14px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:-52px}.metrics section:first-child{background:#07675f;color:white}strong{font-size:26px;display:block}nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}label{background:#fff;border-radius:24px;cursor:pointer;padding:5px 12px}input:checked+label{background:#173e54;color:white}input{position:absolute;opacity:0}input:focus-visible+label{outline:2px solid blue}article{border-right:5px solid #0d8880}.high,.critical{border-color:#bc4426}.medium{border-color:#df9c25}em{color:#006f65;font-style:normal;font-weight:bold}summary{cursor:pointer}li{padding:6px}aside{background:#e3f5f0}footer{color:#466074}bdi{unicode-bidi:isolate}
+@media screen{
+{% for key in r.severity_counts %}main:has(#{{key}}:checked) article:not(.{{key}}){display:none}
+{% endfor %}}
+@media(max-width:640px){.metrics{grid-template-columns:1fr 1fr}section,article{padding:13px}strong{font-size:22px}}
+@media print{nav{display:none}article{break-inside:avoid}body{background:white}header{background:white;color:black}.metrics{margin:0}.metrics section:first-child{background:white;color:black}}
+</style></head><body>
+{% set levels={'critical':'حرجة','high':'عالية','medium':'متوسطة','low':'منخفضة','info':'معلومات'} %}
+{% set states={'provided':'مقتطف ضمن طلب التحليل','missing':'مفقود في المصدر','withheld':'محجوب عن النموذج'} %}
+<header><div><b dir="ltr">SecReport AI  /  V2</b><h1>تقرير مراجعة التنبيهات</h1><bdi>{{r.scan_id}}</bdi> · <bdi>{{r.generated_at[:16]}} UTC</bdi></div></header>
+<main><div class="metrics">
+<section>الدرجة المحلية<strong dir="ltr">{{r.score if r.score is not none else '—'}} {{('/ 100 · '+r.grade) if r.grade else ''}}</strong></section>
+<section>الملاحظات<strong>{{r.findings}}</strong></section><section>المجموعات<strong>{{r.group_count}}</strong></section><section>بلا دليل في المصدر<strong>{{r.missing}}</strong></section></div>
+<section><h2>الملخص التنفيذي</h2><p>{{r.executive_summary}}</p>
+<em>{{ {'local':'مراجعة محلية فقط','complete':'اجتازت كل المجموعات التحقق البنيوي','partial':'تحليل جزئي','unavailable':'تعذّر التحليل الآلي · النتائج المحلية متاحة','empty':'تقرير فارغ'}[r.status] }}</em>
+{% if r.ai.model %} · <bdi>{{r.ai.model}}</bdi> · مجموعات محلّلة {{r.ai.validated_groups}}{% endif %}
+{% if r.warnings %}<p>تنبيهات الخدمة · <bdi>{{r.warnings|join(', ')}}</bdi></p>{% endif %}</section>
+<nav><input name="filter" id="all" type="radio" checked><label for="all">كل المجموعات</label>
+{% for key,n in r.severity_counts.items() %}<input name="filter" type="radio" id="{{key}}"><label for="{{key}}">{{levels[key]}} · {{n}}</label>{% endfor %}</nav>
+{% for g in r.groups %}<article class="{{g.severity}}"><small>{{levels[g.severity]}} · عدد الملاحظات {{g.count}} · الخصم {{g.deduction}}</small>
+<h2><bdi>{{g.group_id}} · {{g.name}}</bdi></h2>
+{% set a=g.analysis %}{% if a %}<p>{{a.summary}}</p>
+{% if a.potential_impact %}<aside><em>الأثر المحتمل</em><p>{{a.potential_impact}}</p>مراجع المصدر · <bdi>{{a.source_evidence_ids|join(', ')}}</bdi></aside>{% else %}<small>لم يُسجّل أثر مدعوم بمقتطف في هذا الرد.</small>{% endif %}
+<p><em>الإجراء المقترح</em> · {{a.recommended_action}}</p>{% else %}<p>المجموعة متاحة للمراجعة اليدوية.</p>{% endif %}
+<details open><summary>تتبّع الملاحظات والأدلة</summary><ul>{% for m in g.members %}<li><bdi>{{m.id}} → {{m.finding_id}}</bdi> · <bdi>{{m.location}}</bdi> · {{states[m.evidence_status]}}</li>{% endfor %}</ul></details></article>{% endfor %}
+<footer>الدرجة تقديرية وتعتمد على التصنيفات الواردة. راجع صحة التفسير والمراجع يدويًا. يتضمن التقرير معرّفات داخلية، شاركه فقط مع المخوّلين.<br><bdi>{{r.request_id}}</bdi></footer></main></body></html>

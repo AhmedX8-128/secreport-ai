@@ -1,0 +1,14 @@
+{
+  "scan_id": "demo-042",
+  "target": "https://example.org",
+  "scanned_at": "2026-12-01T10:30:00Z",
+  "tech": {"server":"nginx"},
+  "findings": [
+    {"id":"A-17", "type":"Missing CSP", "severity":"medium", "location":"/home", "evidence":"Report lists no Content-Security-Policy header."},
+    {"id":"A-18", "type":"missing csp", "severity":"medium", "location":"/help", "evidence":"..."},
+    {"id":"B-20", "type":"Outdated Software", "severity":"high", "location":"/assets", "evidence":"Inventory lists a dependency marked outdated."},
+    {"id":"B-22", "type":"Outdated Software", "severity":"medium", "location":"/dashboard", "evidence":"Inventory requires review by ops@example.org."},
+    {"id":"C-31", "type":"Missing HSTS", "severity":"low", "location":"/store?session=example", "evidence":null},
+    {"id":"D-41", "type":"Configuration notice", "severity":"info", "location":"/status", "evidence":"Optional service metadata present."}
+  ]
+}

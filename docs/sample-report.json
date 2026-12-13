@@ -1,0 +1,121 @@
+{
+  "ai": {
+    "attempts": 0,
+    "mode": "local",
+    "model": null,
+    "validated_groups": 0
+  },
+  "elapsed_ms": 0,
+  "executive_summary": "وردت 6 ملاحظة في 4 مجموعات. أعلى درجة خطورة أبلغت عنها الأداة هي «عالية». عدد الملاحظات بلا دليل في المصدر 2.",
+  "findings": 6,
+  "generated_at": "2026-12-13T13:02:37.084574+00:00",
+  "grade": "C",
+  "group_count": 4,
+  "groups": [
+    {
+      "analysis": null,
+      "count": 2,
+      "deduction": 15,
+      "group_id": "g1",
+      "members": [
+        {
+          "evidence_status": "withheld",
+          "finding_id": "B-20",
+          "id": "f3",
+          "location": "/assets",
+          "missing": false,
+          "truncated": false
+        },
+        {
+          "evidence_status": "withheld",
+          "finding_id": "B-22",
+          "id": "f4",
+          "location": "/dashboard",
+          "missing": false,
+          "truncated": false
+        }
+      ],
+      "name": "Outdated Software",
+      "severity": "high",
+      "type": "outdated_software"
+    },
+    {
+      "analysis": null,
+      "count": 2,
+      "deduction": 7,
+      "group_id": "g2",
+      "members": [
+        {
+          "evidence_status": "withheld",
+          "finding_id": "A-17",
+          "id": "f1",
+          "location": "/home",
+          "missing": false,
+          "truncated": false
+        },
+        {
+          "evidence_status": "missing",
+          "finding_id": "A-18",
+          "id": "f2",
+          "location": "/help",
+          "missing": true,
+          "truncated": false
+        }
+      ],
+      "name": "Missing CSP",
+      "severity": "medium",
+      "type": "missing_csp"
+    },
+    {
+      "analysis": null,
+      "count": 1,
+      "deduction": 2,
+      "group_id": "g3",
+      "members": [
+        {
+          "evidence_status": "missing",
+          "finding_id": "C-31",
+          "id": "f5",
+          "location": "/store?session=[REDACTED]",
+          "missing": true,
+          "truncated": false
+        }
+      ],
+      "name": "Missing HSTS",
+      "severity": "low",
+      "type": "missing_hsts"
+    },
+    {
+      "analysis": null,
+      "count": 1,
+      "deduction": 0,
+      "group_id": "g4",
+      "members": [
+        {
+          "evidence_status": "withheld",
+          "finding_id": "D-41",
+          "id": "f6",
+          "location": "/status",
+          "missing": false,
+          "truncated": false
+        }
+      ],
+      "name": "Configuration notice",
+      "severity": "info",
+      "type": "other"
+    }
+  ],
+  "missing": 2,
+  "request_id": "5505546a89004926e345b6c6",
+  "scan_id": "demo-042",
+  "score": 76,
+  "severity_counts": {
+    "high": 1,
+    "info": 1,
+    "low": 1,
+    "medium": 1
+  },
+  "status": "local",
+  "version": "2.0",
+  "warnings": []
+}

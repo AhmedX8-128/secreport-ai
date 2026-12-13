@@ -1,0 +1,41 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>SecReport AI · demo-042</title>
+<style>
+*{box-sizing:border-box}body{background:#f1f5f8;color:#173044;font:16px/1.75 system-ui,sans-serif;margin:0;overflow-wrap:anywhere}main{max-width:1040px;width:94%;margin:auto;padding-bottom:4rem}header{background:#102d40;color:white;padding:30px 5% 60px}header div{max-width:980px;margin:auto}header b{color:#75ead4}small{color:#60798a}h1,h2,p{margin:5px 0}h1{font-size:28px}h2{font-size:19px}section,article,aside{background:white;margin:14px 0;padding:20px;border:1px solid #d9e4eb;border-radius:14px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:-52px}.metrics section:first-child{background:#07675f;color:white}strong{font-size:26px;display:block}nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}label{background:#fff;border-radius:24px;cursor:pointer;padding:5px 12px}input:checked+label{background:#173e54;color:white}input{position:absolute;opacity:0}input:focus-visible+label{outline:2px solid blue}article{border-right:5px solid #0d8880}.high,.critical{border-color:#bc4426}.medium{border-color:#df9c25}em{color:#006f65;font-style:normal;font-weight:bold}summary{cursor:pointer}li{padding:6px}aside{background:#e3f5f0}footer{color:#466074}bdi{unicode-bidi:isolate}
+@media screen{
+main:has(#high:checked) article:not(.high){display:none}
+main:has(#medium:checked) article:not(.medium){display:none}
+main:has(#low:checked) article:not(.low){display:none}
+main:has(#info:checked) article:not(.info){display:none}
+}
+@media(max-width:640px){.metrics{grid-template-columns:1fr 1fr}section,article{padding:13px}strong{font-size:22px}}
+@media print{nav{display:none}article{break-inside:avoid}body{background:white}header{background:white;color:black}.metrics{margin:0}.metrics section:first-child{background:white;color:black}}
+</style></head><body>
+
+
+<header><div><b dir="ltr">SecReport AI  /  V2</b><h1>تقرير مراجعة التنبيهات</h1><bdi>demo-042</bdi> · <bdi>2026-12-13T13:02 UTC</bdi></div></header>
+<main><div class="metrics">
+<section>الدرجة المحلية<strong dir="ltr">76 / 100 · C</strong></section>
+<section>الملاحظات<strong>6</strong></section><section>المجموعات<strong>4</strong></section><section>بلا دليل في المصدر<strong>2</strong></section></div>
+<section><h2>الملخص التنفيذي</h2><p>وردت 6 ملاحظة في 4 مجموعات. أعلى درجة خطورة أبلغت عنها الأداة هي «عالية». عدد الملاحظات بلا دليل في المصدر 2.</p>
+<em>مراجعة محلية فقط</em>
+
+</section>
+<nav><input name="filter" id="all" type="radio" checked><label for="all">كل المجموعات</label>
+<input name="filter" type="radio" id="high"><label for="high">عالية · 1</label><input name="filter" type="radio" id="medium"><label for="medium">متوسطة · 1</label><input name="filter" type="radio" id="low"><label for="low">منخفضة · 1</label><input name="filter" type="radio" id="info"><label for="info">معلومات · 1</label></nav>
+<article class="high"><small>عالية · عدد الملاحظات 2 · الخصم 15</small>
+<h2><bdi>g1 · Outdated Software</bdi></h2>
+<p>المجموعة متاحة للمراجعة اليدوية.</p>
+<details open><summary>تتبّع الملاحظات والأدلة</summary><ul><li><bdi>f3 → B-20</bdi> · <bdi>/assets</bdi> · محجوب عن النموذج</li><li><bdi>f4 → B-22</bdi> · <bdi>/dashboard</bdi> · محجوب عن النموذج</li></ul></details></article><article class="medium"><small>متوسطة · عدد الملاحظات 2 · الخصم 7</small>
+<h2><bdi>g2 · Missing CSP</bdi></h2>
+<p>المجموعة متاحة للمراجعة اليدوية.</p>
+<details open><summary>تتبّع الملاحظات والأدلة</summary><ul><li><bdi>f1 → A-17</bdi> · <bdi>/home</bdi> · محجوب عن النموذج</li><li><bdi>f2 → A-18</bdi> · <bdi>/help</bdi> · مفقود في المصدر</li></ul></details></article><article class="low"><small>منخفضة · عدد الملاحظات 1 · الخصم 2</small>
+<h2><bdi>g3 · Missing HSTS</bdi></h2>
+<p>المجموعة متاحة للمراجعة اليدوية.</p>
+<details open><summary>تتبّع الملاحظات والأدلة</summary><ul><li><bdi>f5 → C-31</bdi> · <bdi>/store?session=[REDACTED]</bdi> · مفقود في المصدر</li></ul></details></article><article class="info"><small>معلومات · عدد الملاحظات 1 · الخصم 0</small>
+<h2><bdi>g4 · Configuration notice</bdi></h2>
+<p>المجموعة متاحة للمراجعة اليدوية.</p>
+<details open><summary>تتبّع الملاحظات والأدلة</summary><ul><li><bdi>f6 → D-41</bdi> · <bdi>/status</bdi> · محجوب عن النموذج</li></ul></details></article>
+<footer>الدرجة تقديرية وتعتمد على التصنيفات الواردة. راجع صحة التفسير والمراجع يدويًا. يتضمن التقرير معرّفات داخلية، شاركه فقط مع المخوّلين.<br><bdi>5505546a89004926e345b6c6</bdi></footer></main></body></html>
